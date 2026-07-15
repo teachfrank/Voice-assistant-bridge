@@ -1,0 +1,25 @@
+# Render 云平台部署配置
+# 详见：https://render.com/docs
+# ======================================
+
+services:
+  - type: web
+    name: voice-assistant-bridge
+    runtime: python
+    region: singapore  # 新加坡节点（离中国近，延迟低）
+    plan: free         # 免费层
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: BARK_KEY
+        sync: false   # 在 Dashboard 中手动设置（安全）
+      - key: APNS_KEY_ID
+        sync: false
+      - key: APNS_TEAM_ID
+        sync: false
+      - key: APNS_AUTH_KEY_PATH
+        sync: false
+      - key: APNS_BUNDLE_ID
+        sync: false

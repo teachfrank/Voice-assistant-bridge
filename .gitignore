@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.so
+.env
+venv/
+env/
+itchat_session/
+*.pkl
+*.log
